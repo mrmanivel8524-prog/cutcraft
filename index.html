@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CutCraft | Video Editing</title>
+<meta name="description" content="CutCraft turns your raw footage into cinematic reels, shorts and YouTube videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050505;
+  --coal:#121110;
+  --edge:#2b2620;
+  --orange:#ff7a1a;
+  --gold:#ffc84a;
+  --text:#f3ede4;
+  --muted:#b9ad9c;
+  --grad:linear-gradient(90deg,var(--orange),var(--gold));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* film strip edges */
+.strip{height:14px;background:
+  repeating-linear-gradient(90deg,transparent 0 14px,var(--black) 14px 22px),
+  #1d1a16;
+  border-block:1px solid var(--edge)}
+
+/* nav */
+header{padding:18px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo span{font-family:'Unbounded',sans-serif;font-weight:700;font-size:22px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-cta{font-size:14px;font-weight:700;text-decoration:none;color:var(--black);background:var(--grad);padding:9px 16px;border-radius:999px}
+
+/* hero */
+.hero{padding:56px 0 64px;text-align:center;background:radial-gradient(ellipse 60% 55% at 50% 38%,rgba(255,122,26,.22),transparent 70%)}
+.hero h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(34px,8vw,64px);line-height:1.1;letter-spacing:-.5px}
+.hero h1 b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.hero p.sub{color:var(--muted);max-width:520px;margin:16px auto 28px;font-size:18px}
+.btn{display:inline-block;font:700 16px 'DM Sans',sans-serif;border:0;cursor:pointer;text-decoration:none;color:var(--black);background:var(--grad);padding:14px 28px;border-radius:10px;box-shadow:0 0 28px rgba(255,122,26,.45)}
+.btn:hover{filter:brightness(1.08)}
+.reel{margin:40px auto 0;max-width:640px;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--edge);background:linear-gradient(135deg,#2a1d10,#0b0907);display:grid;place-items:center;position:relative;overflow:hidden}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{width:66px;height:66px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 34px rgba(255,122,26,.6)}
+.play::after{content:"";border-left:20px solid var(--black);border-block:12px solid transparent;margin-left:5px}
+.reel small{position:absolute;left:14px;bottom:10px;background:rgba(0,0,0,.6);padding:3px 10px;border-radius:6px;font-size:13px}
+
+section{padding:56px 0}
+h2{font-family:'Unbounded',sans-serif;font-weight:500;font-size:clamp(22px,4.5vw,30px);margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:28px;max-width:560px}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{aspect-ratio:9/15;border-radius:12px;border:1px solid var(--edge);background:var(--coal);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:14px;position:relative;overflow:hidden}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .mini{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center}
+.card .mini::after{content:"";border-left:11px solid var(--black);border-block:7px solid transparent;margin-left:3px}
+.card span{font-size:14px;font-weight:500;position:relative;background:rgba(0,0,0,.55);padding:2px 10px;border-radius:6px}
+.wide{margin-top:12px;aspect-ratio:16/7;flex-direction:row;justify-content:center;align-items:center}
+
+/* strengths */
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.perk{padding:18px;border-left:3px solid var(--orange);background:var(--coal);border-radius:0 10px 10px 0}
+.perk h3{font-size:16px;margin-bottom:4px}
+.perk p{color:var(--muted);font-size:14px}
+
+/* steps (a real sequence) */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:28px;counter-reset:s}
+.step{background:var(--coal);border:1px solid var(--edge);border-radius:10px;padding:16px 16px 16px 56px;position:relative;font-size:15px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--grad);color:var(--black);font-weight:700;display:grid;place-items:center}
+
+/* form */
+form{background:var(--coal);border:1px solid var(--edge);border-radius:14px;padding:24px;display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;background:#1a1713;border:1px solid #3b3128;color:var(--text);border-radius:8px;padding:12px;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.msg{font-size:15px;min-height:22px}
+.msg.ok{color:#8fe3a0}.msg.bad{color:#ff9f8a}
+.wa{display:inline-block;margin-top:14px;color:var(--gold)}
+
+footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+
+@media (max-width:560px){
+  .two{grid-template-columns:1fr}
+  .work{grid-template-columns:1fr 1fr}
+  .wide{aspect-ratio:16/9}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="strip" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="CutCraft home">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffc84a"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="16" fill="none" stroke="url(#g)" stroke-width="4"/>
+        <circle cx="20" cy="20" r="3.5" fill="url(#g)"/>
+        <circle cx="13" cy="13" r="2.2" fill="url(#g)"/><circle cx="27" cy="13" r="2.2" fill="url(#g)"/>
+        <circle cx="13" cy="27" r="2.2" fill="url(#g)"/><circle cx="27" cy="27" r="2.2" fill="url(#g)"/>
+        <line x1="6" y1="34" x2="34" y2="6" stroke="#050505" stroke-width="3.5"/>
+      </svg>
+      <span>CutCraft</span>
+    </a>
+    <a class="nav-cta" href="#order">Send your video</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Your raw footage,<br>turned into <b>a movie</b></h1>
+      <p class="sub">Reels, YouTube Shorts and long videos, edited with cinematic color, music and captions.</p>
+      <a class="btn" href="#order">Send your footage</a>
+
+      <!-- Replace this block with your showreel:
+           <video src="showreel.mp4" controls poster="showreel.jpg"></video> -->
+      <div class="reel">
+        <div class="play"></div>
+        <small>Showreel</small>
+      </div>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"></div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>My work</h2>
+      <p class="lead">A food reel, a travel reel, a business reel and one long YouTube edit.</p>
+      <!-- Replace each card's content with: <video src="food.mp4" controls></video> -->
+      <div class="work">
+        <div class="card"><div class="mini"></div><span>Food</span></div>
+        <div class="card"><div class="mini"></div><span>Travel</span></div>
+        <div class="card"><div class="mini"></div><span>Business</span></div>
+      </div>
+      <div class="card wide"><div class="mini"></div><span>Long YouTube video</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Why CutCraft</h2>
+      <div class="perks" style="margin-top:20px">
+        <div class="perk"><h3>Fast delivery</h3><p>Reels back to you quickly, so you can post on time.</p></div>
+        <div class="perk"><h3>Cinematic color</h3><p>Grading that makes ordinary footage look like a film.</p></div>
+        <div class="perk"><h3>Captions in any language</h3><p>Tamil, English or both, styled to match your video.</p></div>
+        <div class="perk"><h3>Trending music</h3><p>Tracks and sound edits that fit your reel's mood.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <h2>Order your edit</h2>
+      <p class="lead">It takes two minutes. You will get a reply on WhatsApp.</p>
+
+      <div class="steps">
+        <div class="step">Fill in your details</div>
+        <div class="step">Share your footage link</div>
+        <div class="step">Get a reply on WhatsApp</div>
+      </div>
+
+      <!-- Create a free form at formspree.io, then paste your form link below -->
+      <form id="orderForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <div class="two">
+          <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div><label for="phone">WhatsApp number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="two">
+          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+          <div>
+            <label for="type">Video type</label>
+            <select id="type" name="video_type">
+              <option>Reels</option><option>YouTube Shorts</option><option>Long video</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="brief">What kind of video do you want?</label>
+          <textarea id="brief" name="brief" placeholder="Style, music, captions, length..."></textarea>
+        </div>
+        <div>
+          <label for="link">Footage link</label>
+          <input id="link" name="footage_link" type="url" placeholder="Google Drive or WeTransfer link">
+          <p class="hint">Upload your video to Google Drive or WeTransfer and paste the link here. Make sure the link is open to anyone who has it.</p>
+        </div>
+        <button class="btn" type="submit">Send my request</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Put your number with country code, no plus sign or spaces -->
+      <a class="wa" href="https://wa.me/91XXXXXXXXXX?text=Hi%20CutCraft%2C%20I%20want%20a%20video%20edited" target="_blank" rel="noopener">Prefer WhatsApp? Message me directly</a>
+    </div>
+  </section>
+</main>
+
+<div class="strip" aria-hidden="true"></div>
+<footer><div class="wrap">CutCraft &copy; 2026</div></footer>
+
+<script>
+var form = document.getElementById('orderForm');
+var msg = document.getElementById('msg');
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var name = form.name.value.trim();
+  var phone = form.phone.value.trim();
+  msg.className = 'msg';
+  if (!name || !phone) {
+    msg.textContent = 'Please enter your name and WhatsApp number.';
+    msg.className = 'msg bad';
+    return;
+  }
+  msg.textContent = 'Sending...';
+  fetch(form.action, {
+    method: 'POST',
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(function (r) {
+    if (r.ok) {
+      form.reset();
+      msg.textContent = 'Request sent. I will reply on WhatsApp soon.';
+      msg.className = 'msg ok';
+    } else {
+      throw new Error('failed');
+    }
+  }).catch(function () {
+    msg.textContent = 'Could not send. Please try again or message me on WhatsApp.';
+    msg.className = 'msg bad';
+  });
+});
+</script>
+</body>
+</html>
